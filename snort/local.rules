@@ -1,0 +1,13 @@
+# $Id: local.rules,v 1.11 2004/07/23 20:15:44 bmc Exp $
+# ----------------
+# LOCAL RULES
+# ----------------
+# This file intentionally does not come with signatures.  Put your local
+# additions here.
+alert icmp any any -> $HOME_NET any (msg:"Ping Scan Detected"; icode:0; itype:8; threshold: type threshold, track by_dst, count 15, seconds 60; sid:100001; rev:1;)
+
+alert tcp any any -> any 80 (msg:"HTTP Basic Authentication Detected"; flow:to_server, established; content:"Authorization|3a 20| Basic"; http_header; sid:100002; rev:2;)
+
+alert tcp $HOME_NET any -> any 80 (msg:"Possible C2 Beacon - Repeated HTTP"; flow:to_server, established; detection_filter:track by_src, count 5, seconds 30; sid:100003; rev:3;)
+
+alert tcp any any -> any 22 (msg:"SSH Brute Force Attempt Detected"; flow:to_server, established; content:"SSH"; offset:0; depth:3; detection_filter:track by_src, count 10, seconds 60; sid:100004; rev:4;)

@@ -1,0 +1,7 @@
+*.secret
+*.pem
+*.key
+*.tgz
+*.deb
+passwd
+user-seed.conf
